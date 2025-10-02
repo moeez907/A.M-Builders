@@ -1,0 +1,50 @@
+.am-builders-logo {
+  transition: all 0.3s ease;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: transparent;
+}
+
+.am-builders-logo:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1) drop-shadow(0 8px 20px rgba(0,0,0,0.2));
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Animation for hero logo */
+@keyframes logoGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(201, 168, 118, 0.5)); }
+  50% { filter: drop-shadow(0 0 20px rgba(201, 168, 118, 0.8)); }
+}
+
+.hero-logo {
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+/* Responsive logo sizing */
+@media (max-width: 768px) {
+  .am-builders-logo.large {
+    width: 120px !important;
+    height: 120px !important;
+  }
+  .am-builders-logo.medium {
+    width: 80px !important;
+    height: 80px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .am-builders-logo.large {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  .am-builders-logo.medium {
+    width: 70px !important;
+    height: 70px !important;
+  }
+  .am-builders-logo.small {
+    width: 50px !important;
+    height: 50px !important;
+  }
+}

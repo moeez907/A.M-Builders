@@ -1,0 +1,91 @@
+services:
+  # PostgreSQL Database with auto-initialization
+  database:
+    image: postgres:15-alpine
+    container_name: am_builders_db
+    environment:
+      POSTGRES_DB: am_builders
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    networks:
+      - am_builders_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d am_builders"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Backend API with auto-setup
+  backend:
+    build: 
+      context: .
+      dockerfile: ./backend/Dockerfile
+    container_name: am_builders_backend
+    environment:
+      # Use internal service hostname 'database' so container can reach Postgres
+      DATABASE_URL: postgresql+asyncpg://admin:admin123@database:5432/am_builders
+      SECRET_KEY: am-builders-secret-key-2025-production-ready
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      PYTHONUNBUFFERED: 1
+      DOCKER_ENV: "false"
+      CORS_ALLOW_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8000:8000"
+    networks:
+      - am_builders_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend React App
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: am_builders_frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - am_builders_network
+    restart: unless-stopped
+
+  # Database & Admin Setup Service (runs once then exits)
+  setup:
+    build: 
+      context: .
+      dockerfile: ./backend/Dockerfile
+    container_name: am_builders_setup
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:123@host.docker.internal:5432/am_builders
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - am_builders_network
+    command: ["python", "-c", "print('Setup service ready - run setup manually if needed')"]
+    restart: "no"
+
+volumes:
+  postgres_data:
+
+networks:
+  am_builders_network:
+    driver: bridge

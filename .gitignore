@@ -1,0 +1,42 @@
+# Environment Variables (Contains Sensitive Data!)
+.env
+backend/.env
+frontend/.env
+
+# Virtual Environments
+.venv/
+backend/.venv/
+frontend/node_modules/
+
+# Database
+*.db
+*.sqlite
+
+# Logs
+*.log
+logs/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Build Files
+dist/
+build/
+*.egg-info/
+
+# Media Files (May contain user uploads)
+media/uploads/
+media/temp/

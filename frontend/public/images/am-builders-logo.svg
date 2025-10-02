@@ -1,0 +1,46 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer circle background -->
+  <circle cx="60" cy="60" r="58" fill="#1a1a2e" stroke="#c9a876" stroke-width="4"/>
+  
+  <!-- Inner decorative circle -->
+  <circle cx="60" cy="60" r="45" fill="none" stroke="#c9a876" stroke-width="2"/>
+  
+  <!-- House icon -->
+  <g transform="translate(60, 35)">
+    <!-- Roof -->
+    <polygon points="-12,5 0,-8 12,5" fill="#c9a876"/>
+    <!-- House body -->
+    <rect x="-10" y="5" width="20" height="15" fill="#c9a876"/>
+    <!-- Windows -->
+    <rect x="-8" y="8" width="4" height="4" fill="#1a1a2e"/>
+    <rect x="4" y="8" width="4" height="4" fill="#1a1a2e"/>
+    <!-- Door -->
+    <rect x="-2" y="13" width="4" height="7" fill="#1a1a2e"/>
+  </g>
+  
+  <!-- Crossed hammers -->
+  <g transform="translate(60, 60)">
+    <!-- Left hammer -->
+    <g transform="rotate(-30)">
+      <rect x="-15" y="-2" width="12" height="4" fill="#c9a876" rx="1"/>
+      <rect x="-5" y="-1" width="8" height="2" fill="#8b4513"/>
+    </g>
+    <!-- Right hammer -->
+    <g transform="rotate(30)">
+      <rect x="3" y="-2" width="12" height="4" fill="#c9a876" rx="1"/>
+      <rect x="-3" y="-1" width="8" height="2" fill="#8b4513"/>
+    </g>
+  </g>
+  
+  <!-- Top text "A.M BUILDERS" -->
+  <path id="topArc" d="M 20 60 A 40 40 0 0 1 100 60" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#c9a876">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">A.M BUILDERS</textPath>
+  </text>
+  
+  <!-- Bottom text "BUILD YOUR DREAM HOMES" -->
+  <path id="bottomArc" d="M 100 60 A 40 40 0 0 1 20 60" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="8" font-weight="normal" fill="#c9a876">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">BUILD YOUR DREAM HOMES</textPath>
+  </text>
+</svg>

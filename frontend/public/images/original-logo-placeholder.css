@@ -1,0 +1,55 @@
+/* Base64 encoded image data will go here - this is a placeholder for the actual logo from the user's image */
+
+/* For now, I'll create a CSS class that references the logo image once we have it saved */
+.am-builders-original-logo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.am-builders-original-logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.am-builders-original-logo.small {
+  width: 40px;
+  height: 40px;
+}
+
+.am-builders-original-logo.medium {
+  width: 80px;
+  height: 80px;
+}
+
+.am-builders-original-logo.large {
+  width: 120px;
+  height: 120px;
+}
+
+/* Animation for hero logo */
+@keyframes logoGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(201, 168, 118, 0.5)); }
+  50% { filter: drop-shadow(0 0 20px rgba(201, 168, 118, 0.8)); }
+}
+
+.hero-logo {
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+/* Responsive logo sizing */
+@media (max-width: 768px) {−
+  .am-builders-original-logo.large {
+    width: 100px !important;
+    height: 100px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .am-builders-original-logo.large {
+    width: 80px !important;
+    height: 80px !important;
+  }
+}
